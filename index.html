@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Innovation Index (GII) Explorer — Independent Academic &amp; Research Workbench</title>
+  <meta name="description" content="Independent academic and research workbench for exploring harmonized WIPO Global Innovation Index parameters (2021–2026, CC BY 4.0) across 144 economies, with CSV, PNG, SVG, and vector EPS exports." />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Top Application Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">GII</div>
+        <div>
+          <h1 class="brand-title">Global Innovation Index Explorer</h1>
+          <p class="brand-subtitle">Independent Academic &amp; Research Tool · Adapted from WIPO GII Open Data (CC BY 4.0)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="dataset-summary-badge" class="header-badge">Loading dataset…</span>
+        <button type="button" id="btn-share-link" class="btn btn-sm btn-ghost-dark" title="Copy permalink to current query &amp; view">Share View Link</button>
+        <button type="button" id="btn-data-info" class="btn btn-sm btn-ghost-dark">Cite, License &amp; Data</button>
+        <button type="button" id="btn-theme-toggle" class="btn btn-sm btn-ghost-dark">Dark Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Analytical Views Navigation -->
+  <nav class="nav-bar" aria-label="Analytical Modules">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-tab="trends">1. Multi-Year Trends</button>
+      <button type="button" class="nav-tab" data-tab="rankings">2. Cross-Country Rankings</button>
+      <button type="button" class="nav-tab" data-tab="radar">3. Pillar &amp; Sub-Pillar Radar</button>
+      <button type="button" class="nav-tab" data-tab="scatter">4. Correlation &amp; Frontier Lab</button>
+      <button type="button" class="nav-tab" data-tab="matrix">5. Matrix &amp; Custom Query</button>
+      <button type="button" class="nav-tab" data-tab="profile">6. Country Scorecard &amp; Dictionary</button>
+    </div>
+  </nav>
+
+  <!-- Main Two-Column Workbench -->
+  <main class="app-main">
+    <!-- Persistent Query & Filter Sidebar -->
+    <aside class="control-sidebar" aria-label="Query Parameters and Filters">
+      <!-- 1. GII Parameter Selection -->
+      <div class="control-section">
+        <div class="section-label">
+          <span>GII Parameter</span>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="level-filter">Hierarchy</label>
+            <select id="level-filter" class="select-field">
+              <option value="ALL">All Levels</option>
+              <option value="TOP">Index &amp; Sub-Indices</option>
+              <option value="Pillar">7 Core Pillars</option>
+              <option value="SubPillar">21 Sub-Pillars</option>
+              <option value="Indicator">Leaf Indicators</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="pillar-filter">Pillar</label>
+            <select id="pillar-filter" class="select-field"></select>
+          </div>
+        </div>
+        <input type="search" id="param-search" class="input-field" placeholder="Search parameters (e.g., R&amp;D, patent, PISA, VC)…" />
+        <select id="param-select" class="select-field" aria-label="Selected GII Parameter"></select>
+        <div id="param-info-box" class="param-info-box"></div>
+      </div>
+
+      <!-- 2. Metric & Edition Years -->
+      <div class="control-section">
+        <div class="section-label">
+          <span>Metric &amp; Editions</span>
+        </div>
+        <div class="segmented" role="group" aria-label="Metric Type">
+          <button type="button" class="seg-btn active" data-metric="score">Score (0–100)</button>
+          <button type="button" class="seg-btn" data-metric="rank">Rank (#)</button>
+          <button type="button" class="seg-btn" data-metric="value">Raw Value</button>
+        </div>
+        <div id="raw-value-notice" class="raw-value-notice" style="display:none">
+          <strong>Academic / Research Use Only:</strong> Underlying third-party raw values are excluded from WIPO's CC BY 4.0 license and remain subject to their original providers' rights. Not for commercial use or resale.
+        </div>
+        <div class="field-row" style="margin-top:4px">
+          <div class="field-group">
+            <label for="year-select">Primary Year</label>
+            <select id="year-select" class="select-field"></select>
+          </div>
+          <div class="field-group">
+            <label for="compare-year-select">Baseline Compare</label>
+            <select id="compare-year-select" class="select-field"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Country Cohort & Geographic Filters -->
+      <div class="control-section">
+        <div class="section-label">
+          <span>Economies &amp; Cohorts</span>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="region-filter">UN Region</label>
+            <select id="region-filter" class="select-field"></select>
+          </div>
+          <div class="field-group">
+            <label for="income-filter">Income</label>
+            <select id="income-filter" class="select-field"></select>
+          </div>
+        </div>
+
+        <div id="selected-chips" class="selected-chips" aria-live="polite"></div>
+        <div id="country-presets" class="preset-row"></div>
+
+        <input type="search" id="country-search" class="input-field" placeholder="Search economy or ISO3 (e.g., CHE, Brazil)…" />
+        <div id="country-checklist" class="country-checklist"></div>
+      </div>
+
+      <!-- 4. Publication Figure Palette -->
+      <div class="control-section">
+        <div class="section-label">
+          <span>Figure Export Style</span>
+        </div>
+        <div class="segmented" role="group" aria-label="Figure Palette">
+          <button type="button" class="seg-btn active" data-fig-style="color">Editorial Color</button>
+          <button type="button" class="seg-btn" data-fig-style="mono">Print B&amp;W (Dashed)</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dynamic Analytical Workspace -->
+    <div id="workspace" class="workspace-area"></div>
+  </main>
+
+  <!-- Persistent Copyright, Attribution, Adaptation & Academic/Research Notice Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-pills">
+        <span class="footer-pill">Solely for Non-Commercial Academic &amp; Research Use</span>
+        <span class="footer-pill">WIPO Primary Data: CC BY 4.0</span>
+        <span class="footer-pill">Independent Adaptation (Not Affiliated with WIPO)</span>
+      </div>
+      <div>
+        <strong>Source Attribution &amp; Modifications:</strong> Adapted from
+        <em>World Intellectual Property Organization (WIPO) (2021–2026), Global Innovation Index Datasets (2021–2026 Editions)</em>,
+        available via the <a href="https://tind.wipo.int/" target="_blank" rel="noopener noreferrer">WIPO Knowledge Repository</a>
+        (DOIs: <code>10.34667/tind.49355</code>, <code>10.34667/tind.50141</code>, <code>10.34667/tind.49356</code>, <code>10.34667/tind.50205</code>, <code>10.34667/tind.58882</code>, <code>10.34667/tind.60635</code>)
+        under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.
+        Modifications made: multi-year schema harmonization across 2021–2026, cross-edition indicator name alignment, and computation of the derived Output/Input ratio.
+        <a href="#cite" id="btn-footer-cite">View &amp; copy full citation</a>.
+      </div>
+      <div>
+        <strong>WIPO Adaptation Disclaimer:</strong> This is an independent adaptation of an original work by WIPO. Views and opinions expressed in the adaptation are the sole responsibility of the author(s) of the adaptation and are not endorsed by WIPO. The Secretariat of WIPO assumes no liability or responsibility with regard to the transformation or translation of the original content.
+      </div>
+      <div>
+        <strong>Third-Party Raw Data &amp; Academic/Research Use Notice:</strong> This application and its bundled dataset are provided <strong>solely for non-commercial academic and research purposes</strong>. WIPO's CC BY 4.0 license does not apply to third-party content or underlying raw indicator values sourced from external or commercial providers (identified in each parameter's <em>Source</em> metadata). Users may not republish, sell, or use third-party raw indicator data for commercial purposes without prior written permission from the respective rightsholders.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Citation, License, Disclaimer & Custom Import Modal -->
+  <div id="data-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Citation, Copyright Compliance, Data Sources &amp; Import</h3>
+        <button type="button" id="btn-close-modal" class="btn btn-sm">&times; Close</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-top:0;margin-bottom:6px">1. Intended Use &amp; WIPO Adaptation Disclaimer</h4>
+        <p style="margin-top:0">
+          This web application is an <strong>independent academic and research tool</strong> (not an official WIPO product) provided <strong>solely for non-commercial academic and research use</strong>.
+        </p>
+        <blockquote style="margin:8px 0 12px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg-subtle);font-size:12.5px">
+          “This is an independent adaptation of an original work by WIPO. Views and opinions expressed in the adaptation are the sole responsibility of the author(s) of the adaptation and are not endorsed by WIPO. The Secretariat of WIPO assumes no liability or responsibility with regard to the transformation or translation of the original content.”
+        </blockquote>
+
+        <h4 style="margin-bottom:6px">2. Recommended Data Citation (CC BY 4.0)</h4>
+        <pre id="apa-citation-text">World Intellectual Property Organization (WIPO). (2021–2026). Global Innovation Index Datasets (2021–2026 Editions) [Data set]. WIPO Knowledge Repository. https://doi.org/10.34667/tind.60635 (and editions 10.34667/tind.58882, 10.34667/tind.50205, 10.34667/tind.49356, 10.34667/tind.50141, 10.34667/tind.49355). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).</pre>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button type="button" id="btn-copy-apa" class="btn btn-sm btn-primary">Copy APA Citation</button>
+          <button type="button" id="btn-copy-bibtex" class="btn btn-sm">Copy BibTeX Entry</button>
+        </div>
+
+        <h4 style="margin-bottom:6px">3. Third-Party Raw Indicator Values (Non-Commercial Academic Notice)</h4>
+        <p style="margin-top:0">
+          While WIPO's composite indices, normalized scores (<code>0–100</code>), and rankings are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, WIPO's license <strong>excludes third-party content and raw indicator values</strong> compiled from external or commercial databases (e.g., Clarivate, PitchBook, CBInsights, Brand Finance, Moody's Orbis, FT fDi Markets, Sensor Tower, WEF, IEA). Those raw values are displayed here strictly for <strong>non-commercial academic and research analysis</strong>; commercial reuse or redistribution requires prior permission from the respective rightsholders listed in each indicator's <code>Source</code> field.
+        </p>
+
+        <h4 style="margin-bottom:6px">4. Refreshing Future Editions &amp; Custom Browser Import</h4>
+        <p style="margin-top:0">
+          No API key is needed. Update from WIPO's repository via <code>python3 scripts/build_gii_data.py --download</code>, or load a custom <code>gii_dataset.json</code> file in this browser session:
+        </p>
+        <input type="file" id="custom-json-upload" accept=".json" class="input-field" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Self-contained scripts (works on GitHub Pages, local HTTP servers, and file://) -->
+  <script defer src="./data/gii_dataset.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/export.js"></script>
+  <script defer src="./js/charts.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

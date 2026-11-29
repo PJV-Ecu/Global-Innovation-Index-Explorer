@@ -1,0 +1,93 @@
+================================================================================
+DUAL LICENSE & COPYRIGHT NOTICE (SOFTWARE CODE vs. BUNDLED DATA)
+================================================================================
+
+This repository contains two distinct categories of material governed by
+separate copyright and licensing terms:
+
+  1. APPLICATION SOURCE CODE (`index.html`, `css/`, `js/`, `scripts/`, `.github/`)
+     -> Licensed under the MIT License (Part I below).
+
+  2. BUNDLED GLOBAL INNOVATION INDEX DATA (`data/gii_dataset.json`, `data/gii_dataset.js`)
+     -> Adapted from World Intellectual Property Organization (WIPO) datasets
+        under Creative Commons Attribution 4.0 International (CC BY 4.0),
+        with third-party raw indicator values included SOLELY for non-commercial
+        academic and research purposes (Part II below).
+
+================================================================================
+PART I — APPLICATION SOURCE CODE LICENSE (MIT LICENSE)
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 Global Innovation Index Explorer Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (excluding the contents of
+the `data/` directory, which are governed by Part II below), to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice, the Part II Data Attribution & Academic Use Notice
+(where `data/` is included), and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+PART II — BUNDLED DATASET LICENSE, WIPO DISCLAIMER & ACADEMIC/RESEARCH NOTICE
+================================================================================
+
+1. Primary WIPO Dataset License (CC BY 4.0)
+   The composite Global Innovation Index (GII) scores, sub-indices, pillar and
+   sub-pillar aggregations, rankings, and WIPO-compiled statistics bundled in
+   `data/gii_dataset.json` and `data/gii_dataset.js` are adapted from official
+   datasets published by the World Intellectual Property Organization (WIPO):
+
+   - Global Innovation Index 2026 Dataset — https://doi.org/10.34667/tind.60635
+   - Global Innovation Index 2025 Dataset — https://doi.org/10.34667/tind.58882
+   - Global Innovation Index 2024 Dataset — https://doi.org/10.34667/tind.50205
+   - Global Innovation Index 2023 Dataset — https://doi.org/10.34667/tind.49356
+   - Global Innovation Index 2022 Dataset — https://doi.org/10.34667/tind.50141
+   - Global Innovation Index 2021 Dataset — https://doi.org/10.34667/tind.49355
+
+   WIPO-owned content is licensed under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0):
+   https://creativecommons.org/licenses/by/4.0/
+
+   Summary of Modifications (per CC BY 4.0 Section 3(a)(1)(B)):
+   The original annual Excel workbooks were transformed into a unified
+   multi-year JSON structure (2021–2026), minor cross-edition indicator naming
+   variations were harmonized, and a derived Innovation Output/Input score ratio
+   was computed.
+
+2. Mandatory WIPO Adaptation & Non-Endorsement Disclaimer
+   This repository and web application constitute an independent adaptation of
+   an original work by WIPO and are NOT affiliated with or endorsed by WIPO.
+   No official WIPO emblem or logo is used or licensed herein.
+
+   "This is an independent adaptation of an original work by WIPO. Views and
+   opinions expressed in the adaptation are the sole responsibility of the
+   author(s) of the adaptation and are not endorsed by WIPO. The Secretariat of
+   WIPO assumes no liability or responsibility with regard to the transformation
+   or translation of the original content."
+
+3. Third-Party Raw Indicator Values — Non-Commercial Academic & Research Notice
+   WIPO's CC BY 4.0 license does NOT apply to third-party content or underlying
+   raw indicator values sourced from external international organizations,
+   private databases, or commercial providers (identified in each parameter's
+   `source` field; see NOTICE.md).
+
+   All underlying raw indicator values (`Raw Value`) in this repository are
+   provided SOLELY FOR NON-COMMERCIAL ACADEMIC AND RESEARCH PURPOSES. Users are
+   not permitted to republish, sell, or use third-party content or raw indicator
+   data for commercial purposes without obtaining prior written permission
+   directly from the respective rightsholder(s).

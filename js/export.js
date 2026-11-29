@@ -77,7 +77,7 @@
       `Source: Adapted from WIPO Global Innovation Index Datasets (2021-2026), CC BY 4.0${indSrc}.`;
     const footerLine2 =
       meta.disclaimer ||
-      "Independent academic/research adaptation (not endorsed by WIPO). Third-party raw values for non-commercial academic/research use only.";
+      "Independent academic/research adaptation by PJV-Ecu (github.com/PJV-Ecu/Global-Innovation-Index-Explorer); not endorsed by WIPO.";
 
     const topPad = title ? (subtitle ? 58 : 38) : 0;
     const botPad = 42;
@@ -449,8 +449,8 @@
     ps.push(`%%BoundingBox: 0 0 ${W} ${H}`);
     ps.push(`%%HiResBoundingBox: 0.0000 0.0000 ${width.toFixed(4)} ${height.toFixed(4)}`);
     ps.push(`%%Title: (${toPostScriptLatin1String(meta.title || "Global Innovation Index Figure")})`);
-    ps.push("%%Creator: (GII Explorer - Independent Academic/Research Vector PostScript Engine)");
-    ps.push("%%Copyright: (Adapted from WIPO GII Datasets 2021-2026, CC BY 4.0. Independent adaptation not endorsed by WIPO; solely for non-commercial academic/research use.)");
+    ps.push("%%Creator: (GII Explorer by PJV-Ecu - github.com/PJV-Ecu/Global-Innovation-Index-Explorer)");
+    ps.push("%%Copyright: (Adapted from WIPO GII Datasets 2021-2026, CC BY 4.0. Independent adaptation by PJV-Ecu not endorsed by WIPO; solely for non-commercial academic/research use.)");
     ps.push(`%%CreationDate: (${new Date().toISOString()})`);
     ps.push("%%LanguageLevel: 2");
     ps.push("%%Pages: 1");

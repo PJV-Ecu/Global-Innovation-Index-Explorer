@@ -1,6 +1,9 @@
 # Legal Notice, Data Provenance & Attribution (`NOTICE.md`)
 
-## 1. Intended Purpose — Academic & Research Use Only
+## 1. Author & Intended Purpose — Academic & Research Use Only
+
+- **Application & Multi-Year Adaptation Author:** [PJV-Ecu](https://github.com/PJV-Ecu)
+- **Repository:** https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer
 
 This application and its harmonized dataset are published **solely for non-commercial academic, educational, and scientific research purposes**. It is an independent research project and is **not** an official product or service of the World Intellectual Property Organization (WIPO).
 

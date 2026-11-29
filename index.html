@@ -21,6 +21,7 @@
 
       <div class="header-actions">
         <span id="dataset-summary-badge" class="header-badge">Loading dataset…</span>
+        <a href="https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost-dark" style="text-decoration:none" title="View repository by PJV-Ecu on GitHub">GitHub · PJV-Ecu</a>
         <button type="button" id="btn-share-link" class="btn btn-sm btn-ghost-dark" title="Copy permalink to current query &amp; view">Share View Link</button>
         <button type="button" id="btn-data-info" class="btn btn-sm btn-ghost-dark">Cite, License &amp; Data</button>
         <button type="button" id="btn-theme-toggle" class="btn btn-sm btn-ghost-dark">Dark Theme</button>
@@ -143,6 +144,13 @@
         <span class="footer-pill">Independent Adaptation (Not Affiliated with WIPO)</span>
       </div>
       <div>
+        <strong>Author &amp; Repository:</strong> Application and multi-year data adaptation by
+        <a href="https://github.com/PJV-Ecu" target="_blank" rel="noopener noreferrer">PJV-Ecu</a> ·
+        Source repository:
+        <a href="https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer" target="_blank" rel="noopener noreferrer">github.com/PJV-Ecu/Global-Innovation-Index-Explorer</a>
+        (application code under MIT License).
+      </div>
+      <div>
         <strong>Source Attribution &amp; Modifications:</strong> Adapted from
         <em>World Intellectual Property Organization (WIPO) (2021–2026), Global Innovation Index Datasets (2021–2026 Editions)</em>,
         available via the <a href="https://tind.wipo.int/" target="_blank" rel="noopener noreferrer">WIPO Knowledge Repository</a>
@@ -174,8 +182,10 @@
         <button type="button" id="btn-close-modal" class="btn btn-sm">&times; Close</button>
       </div>
       <div class="modal-body">
-        <h4 style="margin-top:0;margin-bottom:6px">1. Intended Use &amp; WIPO Adaptation Disclaimer</h4>
+        <h4 style="margin-top:0;margin-bottom:6px">1. Author, Intended Use &amp; WIPO Adaptation Disclaimer</h4>
         <p style="margin-top:0">
+          Developed by <a href="https://github.com/PJV-Ecu" target="_blank" rel="noopener noreferrer"><strong>PJV-Ecu</strong></a>
+          (<a href="https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer" target="_blank" rel="noopener noreferrer">github.com/PJV-Ecu/Global-Innovation-Index-Explorer</a>).
           This web application is an <strong>independent academic and research tool</strong> (not an official WIPO product) provided <strong>solely for non-commercial academic and research use</strong>.
         </p>
         <blockquote style="margin:8px 0 12px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg-subtle);font-size:12.5px">
@@ -185,8 +195,9 @@
         <h4 style="margin-bottom:6px">2. Recommended Data Citation (CC BY 4.0)</h4>
         <pre id="apa-citation-text">World Intellectual Property Organization (WIPO). (2021–2026). Global Innovation Index Datasets (2021–2026 Editions) [Data set]. WIPO Knowledge Repository. https://doi.org/10.34667/tind.60635 (and editions 10.34667/tind.58882, 10.34667/tind.50205, 10.34667/tind.49356, 10.34667/tind.50141, 10.34667/tind.49355). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).</pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-          <button type="button" id="btn-copy-apa" class="btn btn-sm btn-primary">Copy APA Citation</button>
-          <button type="button" id="btn-copy-bibtex" class="btn btn-sm">Copy BibTeX Entry</button>
+          <button type="button" id="btn-copy-apa" class="btn btn-sm btn-primary">Copy Data Citation (APA)</button>
+          <button type="button" id="btn-copy-bibtex" class="btn btn-sm">Copy Data BibTeX</button>
+          <button type="button" id="btn-copy-app-cite" class="btn btn-sm">Copy Tool Reference</button>
         </div>
 
         <h4 style="margin-bottom:6px">3. Third-Party Raw Indicator Values (Non-Commercial Academic Notice)</h4>

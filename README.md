@@ -2,6 +2,10 @@
 
 An **independent, 100% self-contained academic & research web application** for querying, visualizing, and exporting harmonized **World Intellectual Property Organization (WIPO) Global Innovation Index (GII)** parameters across **144 economies** and **6 annual editions (2021–2026)**.
 
+- **Author:** [PJV-Ecu](https://github.com/PJV-Ecu)
+- **Repository:** [github.com/PJV-Ecu/Global-Innovation-Index-Explorer](https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer)
+- **Live Webpage:** [pjv-ecu.github.io/Global-Innovation-Index-Explorer](https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/)
+
 Designed to deploy directly from a GitHub repository onto **GitHub Pages** without any backend server, Node/npm build pipeline, or external API keys.
 
 > **Intended Use & Non-Affiliation Notice:** This project is provided **solely for non-commercial academic and research purposes**. It is an independent adaptation of open WIPO datasets and is **not affiliated with or endorsed by WIPO**.
@@ -82,12 +86,12 @@ All **82,113 observations** across **128 harmonized parameters** are pre-compile
    git branch -M main
    git add .
    git commit -m "Initial commit: GII Explorer (academic/research adaptation)"
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
+    git remote add origin https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer.git
    git push -u origin main
    ```
 2. On GitHub, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **Deploy from a branch**, choose **`main`** and **`/ (root)`**, and click **Save**.
-4. Within ~30–60 seconds, your app will be live at `https://<your-username>.github.io/<your-repo>/`.
+4. Within ~30–60 seconds, your app will be live at `https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/`.
 
 ---
 

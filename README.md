@@ -2,7 +2,7 @@
 
 An **independent, 100% self-contained academic & research web application** for querying, visualizing, and exporting harmonized **World Intellectual Property Organization (WIPO) Global Innovation Index (GII)** parameters across **144 economies** and **6 annual editions (2021–2026)**.
 
-- **Author:** [PJV-Ecu](https://github.com/PJV-Ecu)
+- **Author:** P. Jarrín-V. ([PJV-Ecu](https://github.com/PJV-Ecu))
 - **Repository:** [github.com/PJV-Ecu/Global-Innovation-Index-Explorer](https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer)
 - **Live Webpage:** [pjv-ecu.github.io/Global-Innovation-Index-Explorer](https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/)
 
@@ -12,21 +12,28 @@ Designed to deploy directly from a GitHub repository onto **GitHub Pages** witho
 
 ---
 
-## Copyright, Citation & Terms of Use
+## Citation
 
-### 1. Dual Software & Data Licensing
-- **Application Source Code (`index.html`, `css/`, `js/`, `scripts/`, `.github/`):** Licensed under the **MIT License** (see [LICENSE](./LICENSE), Part I).
-- **Bundled GII Dataset (`data/gii_dataset.json`, `data/gii_dataset.js`):** Composite scores, rankings, and WIPO-compiled metrics are adapted from WIPO under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** (see [LICENSE](./LICENSE), Part II and [NOTICE.md](./NOTICE.md)).
+If you use this application or its harmonized multi-year dataset workflow in academic, policy, or educational work, please cite both the software tool and the underlying WIPO datasets:
 
-### 2. WIPO Adaptation Disclaimer
-> *“This is an independent adaptation of an original work by WIPO. Views and opinions expressed in the adaptation are the sole responsibility of the author(s) of the adaptation and are not endorsed by WIPO. The Secretariat of WIPO assumes no liability or responsibility with regard to the transformation or translation of the original content.”*
+### 1. Citing This Software / Repository
+**APA Format:**
+```text
+Jarrín-V., P. (2026). Global Innovation Index (GII) Explorer: Cross-Country & Longitudinal Parameter Workbench [Computer software]. GitHub. https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer
+```
 
-### 3. Third-Party Raw Indicator Values (Academic/Research Use Only)
-WIPO's CC BY 4.0 license covers WIPO-owned composite indices, normalized scores (`0–100`), and rankings, and **excludes** third-party content or underlying raw indicator values sourced from external or commercial providers (such as Clarivate, PitchBook, CBInsights, Brand Finance, Moody's Orbis, FT fDi Markets, Sensor Tower, WEF, IEA, etc.).
-- Underlying `Raw Value` figures are retained here **solely for non-commercial academic and research analysis**.
-- Every CSV table and figure export automatically includes the original `Indicator_Source` attribution and usage notice. Commercial reuse or redistribution of third-party raw data requires prior written permission from the respective rightsholders.
+**BibTeX:**
+```bibtex
+@software{jarrin_v_2026_gii_explorer,
+  author    = {Jarr{\'i}n-V., P.},
+  title     = {{Global Innovation Index (GII) Explorer: Cross-Country \& Longitudinal Parameter Workbench}},
+  year      = {2026},
+  publisher = {GitHub},
+  url       = {https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer}
+}
+```
 
-### 4. How to Cite the Data
+### 2. Citing the Underlying WIPO Datasets
 **APA Format:**
 ```text
 World Intellectual Property Organization (WIPO). (2021–2026). Global Innovation Index Datasets (2021–2026 Editions) [Data set]. WIPO Knowledge Repository. https://doi.org/10.34667/tind.60635 (and editions 10.34667/tind.58882, 10.34667/tind.50205, 10.34667/tind.49356, 10.34667/tind.50141, 10.34667/tind.49355). Licensed under CC BY 4.0.
@@ -44,6 +51,22 @@ World Intellectual Property Organization (WIPO). (2021–2026). Global Innovatio
   note      = {Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Additional editions: 10.34667/tind.58882, 10.34667/tind.50205, 10.34667/tind.49356, 10.34667/tind.50141, 10.34667/tind.49355}
 }
 ```
+
+---
+
+## Copyright, Licensing & Terms of Use
+
+### 1. Dual Software & Data Licensing
+- **Application Source Code (`index.html`, `css/`, `js/`, `scripts/`, `.github/`):** Licensed under the **MIT License** (see [LICENSE](./LICENSE), Part I).
+- **Bundled GII Dataset (`data/gii_dataset.json`, `data/gii_dataset.js`):** Composite scores, rankings, and WIPO-compiled metrics are adapted from WIPO under **[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** (see [LICENSE](./LICENSE), Part II and [NOTICE.md](./NOTICE.md)).
+
+### 2. WIPO Adaptation Disclaimer
+> *“This is an independent adaptation of an original work by WIPO. Views and opinions expressed in the adaptation are the sole responsibility of the author(s) of the adaptation and are not endorsed by WIPO. The Secretariat of WIPO assumes no liability or responsibility with regard to the transformation or translation of the original content.”*
+
+### 3. Third-Party Raw Indicator Values (Academic/Research Use Only)
+WIPO's CC BY 4.0 license covers WIPO-owned composite indices, normalized scores (`0–100`), and rankings, and **excludes** third-party content or underlying raw indicator values sourced from external or commercial providers (such as Clarivate, PitchBook, CBInsights, Brand Finance, Moody's Orbis, FT fDi Markets, Sensor Tower, WEF, IEA, etc.).
+- Underlying `Raw Value` figures are retained here **solely for non-commercial academic and research analysis**.
+- Every CSV table and figure export automatically includes the original `Indicator_Source` attribution and usage notice. Commercial reuse or redistribution of third-party raw data requires prior written permission from the respective rightsholders.
 
 ---
 
@@ -86,7 +109,7 @@ All **82,113 observations** across **128 harmonized parameters** are pre-compile
    git branch -M main
    git add .
    git commit -m "Initial commit: GII Explorer (academic/research adaptation)"
-    git remote add origin https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer.git
+   git remote add origin https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer.git
    git push -u origin main
    ```
 2. On GitHub, open **Settings → Pages**.

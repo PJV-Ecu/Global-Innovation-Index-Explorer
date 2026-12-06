@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+title: "Global Innovation Index (GII) Explorer: Cross-Country & Longitudinal Parameter Workbench"
+authors:
+  - family-names: "Jarrín-V."
+    given-names: "P."
+date-released: "2026-11-29"
+year: 2026
+license: MIT
+repository-code: "https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer"
+url: "https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/"
+keywords:
+  - Global Innovation Index
+  - WIPO
+  - innovation policy
+  - data visualization
+  - longitudinal analysis

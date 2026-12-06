@@ -1856,9 +1856,9 @@
     if (copyAppBtn) {
       copyAppBtn.addEventListener("click", () => {
         const appRef =
-          "PJV-Ecu (2026). Global Innovation Index Explorer: Independent Academic & Research Workbench [Web application]. GitHub. https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer";
+          "Jarrín-V., P. (2026). Global Innovation Index (GII) Explorer: Cross-Country & Longitudinal Parameter Workbench [Computer software]. GitHub. https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer";
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(appRef).then(() => showToast("Copied tool reference to clipboard!"));
+          navigator.clipboard.writeText(appRef).then(() => showToast("Copied software citation to clipboard!"));
         }
       });
     }

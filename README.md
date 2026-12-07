@@ -6,6 +6,10 @@ An **independent, 100% self-contained academic & research web application** for 
 - **Repository:** [github.com/PJV-Ecu/Global-Innovation-Index-Explorer](https://github.com/PJV-Ecu/Global-Innovation-Index-Explorer)
 - **Live Webpage:** [pjv-ecu.github.io/Global-Innovation-Index-Explorer](https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/)
 
+[![Global Innovation Index Explorer — 15s Feature Tour](./assets/gii_explorer_demo.gif)](https://pjv-ecu.github.io/Global-Innovation-Index-Explorer/)
+
+*Click the preview above to open the live web app · Full HD 1080p social media video available at [`assets/gii_explorer_promo.mp4`](./assets/gii_explorer_promo.mp4).*
+
 Designed to deploy directly from a GitHub repository onto **GitHub Pages** without any backend server, Node/npm build pipeline, or external API keys.
 
 > **Intended Use & Non-Affiliation Notice:** This project is provided **solely for non-commercial academic and research purposes**. It is an independent adaptation of open WIPO datasets and is **not affiliated with or endorsed by WIPO**.
